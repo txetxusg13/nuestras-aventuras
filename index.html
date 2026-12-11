@@ -93,7 +93,7 @@ async function exportMap(){
  }catch(e){alert('No se pudo exportar el mapa original: '+e.message+'\nPuedes capturarlo manualmente con Windows + Mayús + S. No se generará un mapa simplificado.');}finally{button.disabled=false;button.textContent=label;}
 }
 const CLIENT_ID='225664066197-7v38abt748vfer2eg6vsvks822qri62j.apps.googleusercontent.com', PROJECT_NUMBER='225664066197';
-const FAMILY_CONFIG = /* FAMILY_CONFIG_START */ {} /* FAMILY_CONFIG_END */;
+const FAMILY_CONFIG = /* FAMILY_CONFIG_START */ {"pickerKey":"AIzaSyCoQhNTgEnNvW4gy6obU_Lqw20p0fngOz0","folderId":"17Qi2GM5x4KeJf9ob_OR2My2AO3G6sMBW","fileId":"1b5OD3a9RNVdVrCkyJC3L4WqEufYG1UlM"} /* FAMILY_CONFIG_END */;
 let driveToken='',tokenExpiry=0,driveKey=localStorage.getItem('aventurasPickerKey')||FAMILY_CONFIG.pickerKey||'';
 function changePickerKey(){const k=prompt('Introduce tu clave API de Google Picker');if(k===null)return;if(!k.trim()){alert('No se ha cambiado la clave');return;}driveKey=k.trim();localStorage.setItem('aventurasPickerKey',driveKey);alert('Clave guardada');}
 async function driveRequest(path,options={}){if(!driveToken||Date.now()>tokenExpiry)throw Error('Sesión de Drive caducada. Pulsa Conectar Google Drive de nuevo.');let r=await fetch('https://www.googleapis.com/'+path,{...options,headers:{...options.headers,Authorization:'Bearer '+driveToken}});if(!r.ok)throw Error('Google Drive: '+r.status+' '+(await r.text()).slice(0,250));return r}
